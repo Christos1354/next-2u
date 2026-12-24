@@ -1,5 +1,5 @@
 /* NEXT-2U: ανοίγει και χωρίς διαδίκτυο. Πρώτα η νέα έκδοση από το δίκτυο, αλλιώς η αποθηκευμένη. */
-const C='next2u-4';
+const C='next2u-5';
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['./','manifest.json','icon-192.png','apple-touch-icon.png'])).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('next2u-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;

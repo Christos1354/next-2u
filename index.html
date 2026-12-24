@@ -13,7 +13,7 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
-<!-- NEXT-2U · Έκδοση 24-12-2026 (5η) -->
+<!-- NEXT-2U · Έκδοση 24-12-2026 (6η) -->
 <style>
 :root{color-scheme:light;--ink:#12303D;--soft:#47606B;--sea:#0B5C7A;--sun:#FFC93C;--coral:#C93A22;--line:#CFE3E6;--sand:#FFF3CF;--foam:#E3F6F5;--c:#0B5C7A}
 *{box-sizing:border-box;min-width:0}
@@ -542,9 +542,10 @@ if(!LANGS.some(l=>l[0]===LANG)){LANG='en';for(const r of navigator.languages||['
 let TC={};try{TC=JSON.parse(localStorage.getItem('il_tc_'+LANG)||'{}')}catch(e){}
 const T=s=>(LANG!=='el'&&TC[s])||s;
 const GR=/[\u0370-\u03ff\u1f00-\u1fff]/;
-function setLang(v){try{localStorage.setItem('il_lang',v)}catch(e){}LANG=v;TC={};try{TC=JSON.parse(localStorage.getItem('il_tc_'+v)||'{}')}catch(e){}setDir();render()}
+function setLang(v){try{localStorage.setItem('il_lang',v)}catch(e){}LANG=v;TC={};try{TC=JSON.parse(localStorage.getItem('il_tc_'+v)||'{}')}catch(e){}clean();setDir();render()}
 function setDir(){document.documentElement.lang=LANG;document.documentElement.dir=RTL.includes(LANG)?'rtl':'ltr'}
-async function callTr(texts,l){try{const r=await fetch(INNER+'api/translate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({texts,targetLang:l})});const d=await r.json();if(Array.isArray(d.translations)&&d.translations.length===texts.length)return d.translations}catch(e){}return null}
+const clean=()=>{for(const k in TC)if(TC[k]===k)delete TC[k]};clean();
+async function callTr(texts,l){try{const r=await fetch('https://innerlife1111.pages.dev/api/translate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({texts,targetLang:l})});const d=await r.json();if(Array.isArray(d.translations)&&d.translations.length===texts.length)return d.translations}catch(e){}return null}
 async function tr(root){
  if(LANG==='el')return;const l=LANG;
  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ns=[];
@@ -555,8 +556,8 @@ async function tr(root){
  const need=[...new Set([...ns,...ph].map(x=>x[1]))].filter(k=>!TC[k]);if(!need.length)return;
  const bs=[];let c=[],len=0;need.forEach(k=>{if(c.length>=90||len+k.length>15000){bs.push(c);c=[];len=0}c.push(k);len+=k.length});if(c.length)bs.push(c);
  const rs=await Promise.all(bs.map(b=>callTr(b,l)));if(l!==LANG)return;
- if(rs.every(r=>!r)&&!window.trWarned){window.trWarned=1;toast('Translation is not available right now. In immediate danger call 112 (EU) or your local emergency number.')}
- bs.forEach((b,i)=>rs[i]&&b.forEach((k,j)=>{if(rs[i][j])TC[k]=rs[i][j]}));
+ if(!rs.some((r,i)=>r&&r.some((x,j)=>x&&x!==bs[i][j]))&&!window.trWarned){window.trWarned=1;toast('Translation is not available right now. In immediate danger call 112 (EU) or your local emergency number.')}
+ bs.forEach((b,i)=>rs[i]&&b.forEach((k,j)=>{if(rs[i][j]&&rs[i][j]!==k)TC[k]=rs[i][j]}));
  try{localStorage.setItem('il_tc_'+l,JSON.stringify(TC))}catch(e){}
  put();
 }
@@ -685,7 +686,7 @@ sxetika(){return head('⚓','Σχετικά με το NEXT-2U','')+`<div class="
  <h2>Τι γράφεις, μένει σε εσένα</h2><p>Οι σημειώσεις σου αποθηκεύονται μόνο σε αυτή τη συσκευή, χωρίς κωδικό. Όποιος ανοίγει το κινητό σου μπορεί να τις δει. Αν σβήσεις τα δεδομένα του περιηγητή, χάνονται.</p><p>Σε άλλες γλώσσες, τα κείμενα της εφαρμογής μεταφράζονται αυτόματα μέσω διαδικτύου και μπορεί να έχουν λάθη. Όσα γράφεις εσύ δεν στέλνονται.</p>
  <button class="btn" style="--c:#C93A22" onclick="wipe(this)">Σβήσε όλες τις σημειώσεις μου</button>
  <h2 style="margin-top:20px">Πώς ελέγχθηκαν τα κείμενα</h2><p>Κάθε θέμα γράφτηκε με βοήθεια τεχνητής νοημοσύνης και συγκρίθηκε με επίσημες ιατρικές σελίδες, κυρίως του Εθνικού Συστήματος Υγείας του Ηνωμένου Βασιλείου και του Παγκόσμιου Οργανισμού Υγείας. Δεν το έχει ελέγξει γιατρός ή ψυχολόγος. Όπου γράφει «περίληψη» ή «απόσπασμα», δεν διαβάστηκε ολόκληρη η πηγή. Θέματα που δεν ελέγχθηκαν δεν εμφανίζονται.</p><ul class="note">${Object.keys(PIGES).map(src).join('')}</ul>
- <p class="note">Τα κείμενα γράφονται στο αρσενικό για συντομία και απευθύνονται σε όλους. Έκδοση 24-12-2026, 5η.</p></div>`},
+ <p class="note">Τα κείμενα γράφονται στο αρσενικό για συντομία και απευθύνονται σε όλους. Έκδοση 24-12-2026, 6η.</p></div>`},
 ergaleio(id){const t=tool(id);if(!t||!E[id])return V.ergaleia();return head(t[1],t[2],t[3],t[4])+`<div class="in" style="--c:${t[4]}">${E[id]()}</div>`}
 };
 function country(only){const c=S.get('country','cy'),x=TEL[c],l=only?x[1].filter(a=>only.includes(a[0])):x[1];return `<div class="ctry" data-only="${only?only.join():''}">${Object.keys(TEL).map(k=>`<button class="btn g sm ${k===c?'on':''}" onclick="S.set('country','${k}');render(1)">${TEL[k][0]}</button>`).join('')}${ord(l).map(tel).join('')}${x[2]?`<p class="note">${x[2]}</p>`:''}</div>`}

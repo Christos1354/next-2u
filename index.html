@@ -3,17 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Δίπλα σου</title>
+<title>NEXT-2U</title>
 <meta name="claude:search" content="Ελληνική εφαρμογή ψυχικής υγείας και ισορροπίας με εικόνα λιμανιού. Επιλέγεις πώς νιώθεις και παίρνεις απλά βήματα, 21 θέματα, 14 εργαλεία, πρόγραμμα 28 ημερών και τηλέφωνα βοήθειας. Mental health self-help app, wellbeing toolkit, breathing and grounding.">
-<meta name="description" content="Δίπλα σου: απλά βήματα για την ψυχική υγεία και την ισορροπία μας, από αξιόπιστες ιατρικές πηγές.">
+<meta name="description" content="NEXT-2U: απλά βήματα για την ψυχική υγεία και την ισορροπία μας, από αξιόπιστες ιατρικές πηγές.">
 <meta name="theme-color" content="#0B5C7A">
 <meta name="author" content="Χρίστος">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Δίπλα σου">
+<meta name="apple-mobile-web-app-title" content="NEXT-2U">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
-<!-- Δίπλα σου · Έκδοση 24-12-2026 (4η) -->
+<!-- NEXT-2U · Έκδοση 24-12-2026 (5η) -->
 <style>
 :root{color-scheme:light;--ink:#12303D;--soft:#47606B;--sea:#0B5C7A;--sun:#FFC93C;--coral:#C93A22;--line:#CFE3E6;--sand:#FFF3CF;--foam:#E3F6F5;--c:#0B5C7A}
 *{box-sizing:border-box;min-width:0}
@@ -555,6 +555,7 @@ async function tr(root){
  const need=[...new Set([...ns,...ph].map(x=>x[1]))].filter(k=>!TC[k]);if(!need.length)return;
  const bs=[];let c=[],len=0;need.forEach(k=>{if(c.length>=90||len+k.length>15000){bs.push(c);c=[];len=0}c.push(k);len+=k.length});if(c.length)bs.push(c);
  const rs=await Promise.all(bs.map(b=>callTr(b,l)));if(l!==LANG)return;
+ if(rs.every(r=>!r)&&!window.trWarned){window.trWarned=1;toast('Translation is not available right now. In immediate danger call 112 (EU) or your local emergency number.')}
  bs.forEach((b,i)=>rs[i]&&b.forEach((k,j)=>{if(rs[i][j])TC[k]=rs[i][j]}));
  try{localStorage.setItem('il_tc_'+l,JSON.stringify(TC))}catch(e){}
  put();
@@ -581,9 +582,9 @@ function st(x){if(!x[3])return '1';if(x[3]==='?')return '?';const p=new Intl.Dat
 const ord=l=>[...l].sort((a,b)=>'1?0'.indexOf(st(a))-'1?0'.indexOf(st(b)));
 const tel=x=>`<a class="tel" href="tel:${x[0]}"><b class="notranslate">${x[0]==='80007773'?'8000 7773':x[0]==='116123'?'116 123':x[0]==='131114'?'13 11 14':x[0]}</b>${x[1]}<small>${st(x)==='1'?'<b class="op">Ανοιχτό τώρα.</b> ':st(x)==='0'?'<b class="cl">Κλειστό τώρα.</b> ':''}<span>${x[2]}</span></small></a>`;
 const src=k=>`<li><a href="${PIGES[k][1]}" target="_blank" rel="noopener">${PIGES[k][0]}</a></li>`;
-function toast(m){const d=document.createElement('div');d.className='toast';d.textContent=T(m);d.setAttribute('role','status');document.body.appendChild(d);setTimeout(()=>d.remove(),2200);if(LANG!=='el'&&!TC[m])tr(d)}
+function toast(m){const d=document.createElement('div');d.className='toast';d.textContent=T(m);d.setAttribute('role','status');document.body.appendChild(d);setTimeout(()=>d.remove(),2200);if(LANG!=='el'&&!TC[m]&&GR.test(m))tr(d)}
 function copy(s){const ok=()=>toast('Αντιγράφηκε');const fb=()=>{const t=document.createElement('textarea');t.value=s;document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(e){}t.remove()};try{navigator.clipboard.writeText(s).then(ok,fb)}catch(e){fb()}}
-function writeMe(){location.href='mailto:'+['cyp11111','gmail.com'].join('@')+'?subject='+encodeURIComponent('Δίπλα σου (next-2u)')+'&body='+encodeURIComponent((LANG==='el'?'Γεια σας κ. Χρίστο,':'Hello Mr Christos,')+'\n\n')}
+function writeMe(){location.href='mailto:'+['cyp11111','gmail.com'].join('@')+'?subject='+encodeURIComponent('NEXT-2U')+'&body='+encodeURIComponent((LANG==='el'?'Γεια σας κ. Χρίστο,':'Hello Mr Christos,')+'\n\n')}
 const FOOT=`<div class="foot">Στηρίζει, δεν αντικαθιστά τον γιατρό ή τον ψυχολόγο.<br><span class="notranslate">© 2026 Χρίστος</span> · <a href="#" onclick="writeMe();return false">✏ Γράψε μου</a></div>`;
 /* πρόχειρα: ό,τι γράφεται φυλάγεται στη συσκευή ώσπου να αποθηκευτεί */
 const ta=(id,ph='',one)=>{const v=esc(S.get('d_'+id,''));return one?`<input type="text" id="${id}" value="${v}" placeholder="${ph}" oninput="draft(this)">`:`<textarea id="${id}" placeholder="${ph}" oninput="draft(this)">${v}</textarea>`};
@@ -596,7 +597,7 @@ function harbour(){
  const h=new Date().getHours(),n=h<6||h>=19,e=h>=16&&h<19,m=h>=6&&h<10;
  const sky=n?['#132A5E','#5B4B94']:e?['#D9486E','#FFB347']:m?['#2E9CCB','#FFD98A']:['#1489C4','#8ADBE8'];
  const orb=n?'#FFF3C4':'#FFD23F',ox=n?290:e?235:222,oy=n?60:e?178:158;
- return `<svg viewBox="0 0 400 330" role="img" aria-label="Λιμάνι με φάρο και βάρκες"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient><linearGradient id="se" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${n?'#2B5C97':'#16A0AE'}"/><stop offset="1" stop-color="${n?'#0E2E57':'#0B5C7A'}"/></linearGradient></defs>
+ return `<svg viewBox="0 0 400 330" role="img" aria-label="Θάλασσα με φάρο και βάρκες"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient><linearGradient id="se" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${n?'#2B5C97':'#16A0AE'}"/><stop offset="1" stop-color="${n?'#0E2E57':'#0B5C7A'}"/></linearGradient></defs>
  <rect width="400" height="235" fill="url(#sk)"/>${n?[[40,150],[90,185],[150,140],[210,165],[262,120],[372,40],[188,110],[245,190]].map(s=>`<circle cx="${s[0]}" cy="${s[1]}" r="1.6" fill="#fff"/>`).join(''):''}
  <circle cx="${ox}" cy="${oy}" r="46" fill="${orb}" opacity=".25"/><circle cx="${ox}" cy="${oy}" r="29" fill="${orb}"/>
  <path d="M0 214C50 176 96 182 140 204C190 168 246 176 290 200C330 190 370 196 400 206V240H0Z" fill="${n?'#33427F':'#5BA7B8'}"/>
@@ -617,7 +618,7 @@ const V={
 arxi(){
  const h=new Date().getHours(),g=h<5?'Καλή ξεκούραση':h<13?'Καλημέρα':h<18?'Καλό απόγευμα':'Καλησπέρα';
  const dn=S.get('days',[]),nx=DAYS.findIndex((_,i)=>!dn.includes(i)),q=SOFIA[Math.floor(Date.now()/864e5)%SOFIA.length];
- return bar(0)+`<div class="hero">${harbour()}<div class="txt"><h1>Δίπλα σου</h1><p>${g}. Πάμε μαζί, ένα μικρό βήμα τη φορά.</p></div></div>
+ return bar(0)+`<div class="hero">${harbour()}<div class="txt"><h1 class="notranslate">NEXT-2U</h1><p>${g}. Πάμε μαζί, ένα μικρό βήμα τη φορά.</p></div></div>
  <div class="in"><h2>Πώς νιώθεις τώρα;</h2><p class="note">Πάτησε αυτό που σου ταιριάζει. Σε ένα λεπτό θα έχεις κάτι να κάνεις.</p>
  <div class="tiles">${FEELS.map(f=>`<button class="tile" style="--c:${f[3]}" onclick="go('n-${f[0]}')"><span class="ic">${f[1]}</span>${f[2]}</button>`).join('')}</div>
  <button class="row" style="--c:#C93A22" onclick="go('krisi')"><span class="ic">🛟</span><span>Δεν αντέχω άλλο<small>Σκέφτομαι να κάνω κακό στον εαυτό μου</small></span></button></div>
@@ -679,12 +680,12 @@ therapeies(){return head('🩺','Ειδικοί, θεραπείες, μύθοι'
 pyxida(){return head('🧭','Η πυξίδα μου','Σκέψου τις τελευταίες δύο εβδομάδες. Δεν είναι ιατρικό τεστ. Δείχνει μόνο από πού να ξεκινήσεις.','#0E7F7C')+`<div class="in" id="pyx">${PYXIDA.map((q,i)=>`<div class="lb" id="q${i}">${i+1}. ${q[0]}</div><div role="group" aria-labelledby="q${i}">${['Σχεδόν ποτέ','Μερικές μέρες','Τις πιο πολλές μέρες'].map((a,j)=>`<button class="btn g sm" data-q="${i}" data-v="${j}" aria-pressed="false" onclick="pick(this)">${a}</button>`).join('')}</div>`).join('')}
  <div class="lb">11. Σκέφτηκες ότι θα ήταν καλύτερα να μη ζεις ή να κάνεις κακό στον εαυτό σου;</div><div><button class="btn g sm" data-q="10" data-v="0" aria-pressed="false" onclick="pick(this)">Όχι</button><button class="btn g sm" data-q="10" data-v="1" aria-pressed="false" onclick="go('krisi')">Ναι ή ίσως</button></div>
  <p><button class="btn" style="--c:#0E7F7C" onclick="pyxRes()">Δείξε μου από πού ξεκινώ</button></p><div id="pres" aria-live="polite"></div></div>`},
-sxetika(){return head('⚓','Σχετικά με το «Δίπλα σου»','')+`<div class="in"><p>Το «Δίπλα σου» φτιάχτηκε για κάθε άνθρωπο που περνά φουρτούνα: για να ανακουφιστεί λίγο τώρα και να ξαναβρεί την ισορροπία του βήμα βήμα.</p>
+sxetika(){return head('⚓','Σχετικά με το NEXT-2U','')+`<div class="in"><p>Το NEXT-2U φτιάχτηκε για κάθε άνθρωπο που περνά φουρτούνα: για να ανακουφιστεί λίγο τώρα και να ξαναβρεί την ισορροπία του βήμα βήμα.</p>
  <h2>Τι δεν κάνει</h2><p>Δεν κάνει διάγνωση και δεν αντικαθιστά γιατρό, ψυχολόγο ή φάρμακα. Τα κείμενα είναι γενικές πληροφορίες. Αν υποφέρεις ή κάτι χειροτερεύει, ζήτα βοήθεια από ειδικό.</p>
  <h2>Τι γράφεις, μένει σε εσένα</h2><p>Οι σημειώσεις σου αποθηκεύονται μόνο σε αυτή τη συσκευή, χωρίς κωδικό. Όποιος ανοίγει το κινητό σου μπορεί να τις δει. Αν σβήσεις τα δεδομένα του περιηγητή, χάνονται.</p><p>Σε άλλες γλώσσες, τα κείμενα της εφαρμογής μεταφράζονται αυτόματα μέσω διαδικτύου και μπορεί να έχουν λάθη. Όσα γράφεις εσύ δεν στέλνονται.</p>
  <button class="btn" style="--c:#C93A22" onclick="wipe(this)">Σβήσε όλες τις σημειώσεις μου</button>
  <h2 style="margin-top:20px">Πώς ελέγχθηκαν τα κείμενα</h2><p>Κάθε θέμα γράφτηκε με βοήθεια τεχνητής νοημοσύνης και συγκρίθηκε με επίσημες ιατρικές σελίδες, κυρίως του Εθνικού Συστήματος Υγείας του Ηνωμένου Βασιλείου και του Παγκόσμιου Οργανισμού Υγείας. Δεν το έχει ελέγξει γιατρός ή ψυχολόγος. Όπου γράφει «περίληψη» ή «απόσπασμα», δεν διαβάστηκε ολόκληρη η πηγή. Θέματα που δεν ελέγχθηκαν δεν εμφανίζονται.</p><ul class="note">${Object.keys(PIGES).map(src).join('')}</ul>
- <p class="note">Τα κείμενα γράφονται στο αρσενικό για συντομία και απευθύνονται σε όλους. Έκδοση 24-12-2026, 4η.</p></div>`},
+ <p class="note">Τα κείμενα γράφονται στο αρσενικό για συντομία και απευθύνονται σε όλους. Έκδοση 24-12-2026, 5η.</p></div>`},
 ergaleio(id){const t=tool(id);if(!t||!E[id])return V.ergaleia();return head(t[1],t[2],t[3],t[4])+`<div class="in" style="--c:${t[4]}">${E[id]()}</div>`}
 };
 function country(only){const c=S.get('country','cy'),x=TEL[c],l=only?x[1].filter(a=>only.includes(a[0])):x[1];return `<div class="ctry" data-only="${only?only.join():''}">${Object.keys(TEL).map(k=>`<button class="btn g sm ${k===c?'on':''}" onclick="S.set('country','${k}');render(1)">${TEL[k][0]}</button>`).join('')}${ord(l).map(tel).join('')}${x[2]?`<p class="note">${x[2]}</p>`:''}</div>`}
